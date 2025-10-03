@@ -1,6 +1,8 @@
     <!DOCTYPE html>
     <html>
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Вулканы</title>
     </head>
     <body align="center">
@@ -11,153 +13,376 @@
             <li><a href="third.html">Список вулканов</a></li>
             </ul>
         </nav>
-        <fieldset >
+        <fieldset>
             <details>
             <summary>График</summary>
-            <p>
-                <b>Значение по оси ОХ:</b><br>
-                <label> <input type="radio" name="OX" value="country">Страна</label><br>
-                <label> <input type="radio" name="OX" value="height_range">Диапазон высоты</label><br>
-            </p>
-            <p>
-                <b>Результат:</b><br>
-                <label> <input type="checkbox" name="OY" value="max_height">Максимальная высота</label><br>
-                <label> <input type="checkbox" name="OY" value="min_height">Минимальная высота</label><br>
-            </p>
-            <button type="submit">Построить!</button>
+            <form>
+                <p>
+                    <b>Значение по оси ОХ:</b><br>
+                    <label> <input type="radio" name="OX" value="country" id="country">Страна</label><br>
+                    <label> <input type="radio" name="OX" value="vol_type" id="vol_type">Тип вулкана</label><br>
+                </p>
+                <p>
+                    <b>Результат:</b><br>
+                    <label> <input type="checkbox" name="OY" value="max_height" id="max_height">Максимальная высота</label><br>
+                    <label> <input type="checkbox" name="OY" value="mid_height" id="mid_height">Средняя высота</label><br>
+                    <label> <input type="checkbox" name="OY" value="min_height" id="min_height">Минимальная высота</label><br>
+                </p>
+                <input type="button" value="Построить!">
+            </form>
             </details>
 
             <details>
             <summary>Фильтр</summary>
             <p>
-                <label>Название вулкана: <input type="text" name="name">
-                </label><br><br>
-                <label>Страна: <input type="text" name="country">
-                </label><br><br>
-                <label>Минимальная высота: <input type="range" name="minheight" min="3682" max="6060">
-                <label>Максимальная высота: <input type="range" name="maxheight" min="3682" max="6060">
+                <form>
+                    <label>Название вулкана: <input type="text" name="name" id="name"></label><br><br>
+                    <label>Страна: <input type="text" name="country" id="country"></label><br><br>
+                    <label>Тип вулкана: <input type="text" name="type" id="type"></label><br><br>
+                    <label>Минимальная высота от: <input type="number" name="minheight_from" id="minheight_from"></label>
+                    <label>до: <input type="number" name="minheight_to" id="minheight_to"></label><br><br>
+                    <label>Максимальная высота от: <input type="number" name="maxheight_from" id="maxheight_from"></label>
+                    <label>до: <input type="number" name="maxnheight_to" id="maxheight_to"></label>
+                    <input type="button" value="Найти!">
+                </form>
             </p>
-            <button type="submit">Найти!</button>
             </details>
-
             <details>
                 <summary>Сортировка</summary>
-                <p>
-                    По названию: 
-                    <select name="name_sort">
-                    <option value="0"> Да </option>
-                    <option value="1" selected> Нет </option>
-                    </select>
-                    по убыванию?<input type="checkbox" name="name_sort_descr"><br>
-                </p>
-                <p>
-                    По стране: 
-                    <select name="country_sort">
-                    <option value="0"> Да </option>
-                    <option value="1" selected> Нет </option>
-                    </select>
-                    по убыванию?<input type="checkbox" name="country_sort_descr"><br>
-                </p>
-                <p>
-                    По высоте: 
-                    <select name="height_sort">
-                    <option value="0"> Да </option>
-                    <option value="1" selected> Нет </option>
-                    </select>
-                    по убыванию?<input type="checkbox" name="height_sort_descr"><br>
-                </p>
+                <form>
+                    <p>
+                        Первый уровень: 
+                        <select name="first_lvl" id="first_lvl">
+                            <option value="0" selected> Нет </option>
+                            <option value="1"> Название </option>
+                            <option value="2"> Страна </option>
+                            <option value="3"> Тип </option>
+                        </select>
+                        по убыванию?<input type="checkbox" name="first_lvl_descr" id="first_lvl_descr"><br>
+                    </p>
+                    <p>
+                        Второй уровень: 
+                        <select name="second_lvl" id="second_lvl">
+                            <option value="0" selected> Нет </option>
+                            <option value="1"> Название </option>
+                            <option value="2"> Страна </option>
+                            <option value="3"> Тип </option>
+                        </select>
+                        по убыванию?<input type="checkbox" name="second_lvl_descr" id="second_lvl_descr"><br>
+                    </p>
+                    <p>
+                        Третий уровень: 
+                        <select name="third_lvl" id="third_lvl">
+                            <option value="0" selected> Нет </option>
+                            <option value="1"> Название </option>
+                            <option value="2"> Страна </option>
+                            <option value="3"> Тип </option>
+                        </select>
+                        по убыванию?<input type="checkbox" name="third_lvl_descr" id="third_lvl_descr"><br>
+                    </p>
+                </form>        
             </details>
         </fieldset>
         <table cellpadding = "5" border="1" bordercolor="#808080" align="center">
             <tr>
                 <th width="200">Название вулкана</th>
                 <th width="200">Страна</th>
+                <th width="200">Тип вулкана</th>
                 <th width="200">Высота, м</th>
             </tr>
             <tr>
-                <td>Гуальятири</td>
-                <td>Чили</td>
-                <td>6060</td>
+                <td>Этна</td>
+                <td>Италия</td>
+                <td>Стратовулкан</td>
+                <td>3329</td>
             </tr>
             <tr>
-                <td>Ласкар</td>
-                <td>Чили</td>
-                <td>5992</td>
+                <td>Килауэа</td>
+                <td>США (Гавайи)</td>
+                <td>Щитовидный</td>
+                <td>1222</td>
             </tr>
             <tr>
-                <td>Котопахи</td>
-                <td>Эквадор</td>
-                <td>5897</td>
+                <td>Везувий</td>
+                <td>Италия</td>
+                <td>Стратовулкан</td>
+                <td>1281</td>
             </tr>
             <tr>
-                <td>Мисти</td>
-                <td>Перу</td>
-                <td>5823</td>
+                <td>Фудзияма</td>
+                <td>Япония</td>
+                <td>Стратовулкан</td>
+                <td>3776</td>
             </tr>
             <tr>
-                <td>Тупунгатито</td>
-                <td>Чили</td>
-                <td>5640</td>
+                <td>Попокатепетль</td>
+                <td>Мексика</td>
+                <td>Стратовулкан</td>
+                <td>5426</td>
             </tr>
             <tr>
-                <td>Руис</td>
-                <td>Колумбия</td>
-                <td>5400</td>
-            </tr>
-            <tr>
-                <td>Толима</td>
-                <td>Колумбия</td>
-                <td>5215</td>
-            </tr>
-            <tr>
-                <td>Пурасе</td>
-                <td>Колумбия</td>
-                <td>4800</td>
-            </tr>
-            <tr>
-                <td>Ключевская сопка</td>
-                <td>Россия</td>
-                <td>4750</td>
-            </tr>
-            <tr>
-                <td>Рейнир</td>
-                <td>США</td>
-                <td>4392</td>
+                <td>Мауна-Лоа</td>
+                <td>США (Гавайи)</td>
+                <td>Щитовидный</td>
+                <td>4170</td>
             </tr>
             <tr>
                 <td>Колима</td>
                 <td>Мексика</td>
-                <td>4240</td>
+                <td>Стратовулкан</td>
+                <td>3850</td>
             </tr>
             <tr>
-                <td>Мауна-Лоа</td>
-                <td>Гавайи, США</td>
-                <td>4205</td>
+                <td>Сакурадзима</td>
+                <td>Япония</td>
+                <td>Стратовулкан</td>
+                <td>1117</td>
             </tr>
             <tr>
-                <td>Акатенанго</td>
+                <td>Кампейяно</td>
+                <td>Италия</td>
+                <td>Стратовулкан</td>
+                <td>1281</td>
+            </tr>
+            <tr>
+                <td>Авачинская сопка</td>
+                <td>Россия (Камчатка)</td>
+                <td>Стратовулкан</td>
+                <td>2741</td>
+            </tr>
+            <tr>
+                <td>Шивелуч</td>
+                <td>Россия (Камчатка)</td>
+                <td>Стратовулкан</td>
+                <td>3283</td>
+            </tr>
+            <tr>
+                <td>Ключевская Сопка</td>
+                <td>Россия (Камчатка)</td>
+                <td>Стратовулкан</td>
+                <td>4850</td>
+            </tr>
+            <tr>
+                <td>Лейк Тоба</td>
+                <td>Индонезия</td>
+                <td>Калдера</td>
+                <td>1300</td>
+            </tr>
+            <tr>
+                <td>Мерапи</td>
+                <td>Индонезия</td>
+                <td>Стратовулкан</td>
+                <td>2917</td>
+            </tr>
+            <tr>
+                <td>Семеру</td>
+                <td>Индонезия</td>
+                <td>Стратовулкан</td>
+                <td>3676</td>
+            </tr>
+            <tr>
+                <td>Кракатау</td>
+                <td>Индонезия</td>
+                <td>Стратовулкан</td>
+                <td>813</td>
+            </tr>
+            <tr>
+                <td>Тоба</td>
+                <td>Индонезия</td>
+                <td>Калдера</td>
+                <td>1300</td>
+            </tr>
+            <tr>
+                <td>Санторини</td>
+                <td>Греция</td>
+                <td>Калдера</td>
+                <td>367</td>
+            </tr>
+            <tr>
+                <td>Лассен Пик</td>
+                <td>США (Калифорния)</td>
+                <td>Стратовулкан</td>
+                <td>3187</td>
+            </tr>
+            <tr>
+                <td>Сент-Хеленс</td>
+                <td>США (Вашингтон)</td>
+                <td>Стратовулкан</td>
+                <td>2550</td>
+            </tr>
+            <tr>
+                <td>Попокатепетль</td>
+                <td>Мексика</td>
+                <td>Стратовулкан</td>
+                <td>5426</td>
+            </tr>
+            <tr>
+                <td>Пацифик</td>
+                <td>Чили</td>
+                <td>Стратовулкан</td>
+                <td>2884</td>
+            </tr>
+            <tr>
+                <td>Ла-Пальма</td>
+                <td>Испания (Канары)</td>
+                <td>Щитовидный</td>
+                <td>2426</td>
+            </tr>
+            <tr>
+                <td>Котопахи</td>
+                <td>Эквадор</td>
+                <td>Стратовулкан</td>
+                <td>5897</td>
+            </tr>
+            <tr>
+                <td>Тунгурауа</td>
+                <td>Эквадор</td>
+                <td>Стратовулкан</td>
+                <td>5023</td>
+            </tr>
+            <tr>
+                <td>Ясур</td>
+                <td>Вануату</td>
+                <td>Стратовулкан</td>
+                <td>361</td>
+            </tr>
+            <tr>
+                <td>Вильяррика</td>
+                <td>Чили</td>
+                <td>Стратовулкан</td>
+                <td>2847</td>
+            </tr>
+            <tr>
+                <td>Лаки</td>
+                <td>Исландия</td>
+                <td>Щитовидный</td>
+                <td>818</td>
+            </tr>
+            <tr>
+                <td>Гекла</td>
+                <td>Исландия</td>
+                <td>Стратовулкан</td>
+                <td>1491</td>
+            </tr>
+            <tr>
+                <td>Ньирагонго</td>
+                <td>ДР Конго</td>
+                <td>Щитовидный</td>
+                <td>3470</td>
+            </tr>
+            <tr>
+                <td>Гильермо</td>
+                <td>Мексика</td>
+                <td>Стратовулкан</td>
+                <td>3450</td>
+            </tr>
+            <tr>
+                <td>Тельюка</td>
+                <td>Индонезия</td>
+                <td>Стратовулкан</td>
+                <td>3115</td>
+            </tr>
+            <tr>
+                <td>Агунг</td>
+                <td>Индонезия</td>
+                <td>Стратовулкан</td>
+                <td>3142</td>
+            </tr>
+            <tr>
+                <td>Ликанкабур</td>
+                <td>Чили/Боливия</td>
+                <td>Щитовидный</td>
+                <td>5916</td>
+            </tr>
+            <tr>
+                <td>Сан-Педро</td>
+                <td>Чили</td>
+                <td>Стратовулкан</td>
+                <td>6145</td>
+            </tr>
+            <tr>
+                <td>Ильямпу</td>
                 <td>Гватемала</td>
-                <td>3976</td>
+                <td>Стратовулкан</td>
+                <td>3760</td>
             </tr>
             <tr>
-                <td>Фуэго</td>
-                <td>Гватемала</td>
-                <td>3835</td>
+                <td>Сангай</td>
+                <td>Эквадор</td>
+                <td>Стратовулкан</td>
+                <td>5230</td>
+            </tr>
+            <tr>
+                <td>Питон-де-ла-Фурнез</td>
+                <td>Реюньон</td>
+                <td>Щитовидный</td>
+                <td>2631</td>
+            </tr>
+            <tr>
+                <td>Камерон</td>
+                <td>Камерун</td>
+                <td>Стратовулкан</td>
+                <td>4040</td>
+            </tr>
+            <tr>
+                <td>Санторини</td>
+                <td>Греция</td>
+                <td>Калдера</td>
+                <td>367</td>
+            </tr>
+            <tr>
+                <td>Нирагонго</td>
+                <td>Конго</td>
+                <td>Щитовидный</td>
+                <td>3470</td>
+            </tr>
+            <tr>
+                <td>Толбачик</td>
+                <td>Россия (Камчатка)</td>
+                <td>Щитовидный</td>
+                <td>3682</td>
+            </tr>
+            <tr>
+                <td>Байя-Пердина</td>
+                <td>Чили</td>
+                <td>Стратовулкан</td>
+                <td>2830</td>
+            </tr>
+            <tr>
+                <td>Пинатубо</td>
+                <td>Филиппины</td>
+                <td>Стратовулкан</td>
+                <td>1486</td>
+            </tr>
+            <tr>
+                <td>Таравера</td>
+                <td>Новая Зеландия</td>
+                <td>Стратовулкан</td>
+                <td>2797</td>
+            </tr>
+            <tr>
+                <td>Тихоокеанский Пояс</td>
+                <td>Множество</td>
+                <td>Различные типы</td>
+                <td>—</td>
             </tr>
             <tr>
                 <td>Эребус</td>
                 <td>Антарктида</td>
+                <td>Стратовулкан</td>
                 <td>3794</td>
             </tr>
             <tr>
-                <td>Ринджани</td>
-                <td>о. Ломбок, Индонезия</td>
-                <td>3726</td>
+                <td>Манауас</td>
+                <td>Индонезия</td>
+                <td>Стратовулкан</td>
+                <td>2500</td>
             </tr>
             <tr>
-                <td>Толбачик</td>
-                <td>Россия</td>
-                <td>3682</td>
+                <td>Хуан-Фернандес</td>
+                <td>Чили</td>
+                <td>Щитовидный</td>
+                <td>1300</td>
             </tr>
         </table>
     <footer>
@@ -165,4 +390,4 @@
         <p>Группа: Б9123-09.03.04</p>
     </footer>
     </body>
-    </html>
+    </html> 
